@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Lantern Archive — Flooded Library Maze Game</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071018;
+      --panel: #101b27;
+      --border: #263b4f;
+      --gold: #e8be63;
+      --text: #efe6d4;
+      --muted: #93a8bc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 25%, #112233 0%, var(--bg) 72%);
+      color: var(--text);
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+
+    #archive-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    #stage-frame {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.65);
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #09141d;
+      outline: none;
+    }
+
+    #help-strip {
+      width: min(1280px, 96vw);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    #help-strip strong {
+      color: var(--gold);
+    }
+
+    #help-strip kbd {
+      background: #1a2a3b;
+      border: 1px solid #355069;
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    @media (max-height: 760px) {
+      #help-strip {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="archive-shell">
+    <div id="stage-frame">
+      <canvas id="game-canvas" width="1280" height="720" aria-label="The Lantern Archive maze game canvas"></canvas>
+    </div>
+    <footer id="help-strip" aria-label="Controls and legend">
+      <div>
+        <strong>The Lantern Archive:</strong> Collect Brass Keys to unlock Iron Gates, gather Oil Flasks to keep your lantern bright, and ascend the Exit Stair before floodwater fills the floor.
+      </div>
+      <div>
+        <kbd>WASD</kbd>/<kbd>Arrows</kbd> Move &middot;
+        <kbd>Click</kbd> Corridor Waypoint &middot;
+        <kbd>Space</kbd> Compass Pulse &middot;
+        <kbd>C</kbd> Chalk Mark &middot;
+        <kbd>P</kbd> Pause &middot;
+        <kbd>M</kbd> Mute &middot;
+        <kbd>R</kbd> Restart
+      </div>
+    </footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
